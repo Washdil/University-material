@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Interactive Webpage</title>
+  </head>
+  <body>
+    <h2 id="heading">Welcome to JavaScript</h2>
+    <p id="paragraph">This is the original paragraph.</p>
+    <input type="text" id="username" placeholder="Enter your name" />
+    <br />
+    <button onclick="changeContent()">Click Me</button>
+    <script>
+      function changeContent() {
+        let name = document.getElementById("username").value;
+
+        if (name === "") {
+          name = "Student";
+        }
+        document.getElementById("heading").innerHTML = "Hello " + name;
+        document.getElementById("paragraph").innerHTML =
+          "Welcome! You have successfully changed the webpage using JavaScript.";
+
+        document.getElementById("heading").style.color = "blue";
+        document.getElementById("paragraph").style.backgroundColor =
+          "lightyellow";
+      }
+    </script>
+  </body>
+</html>

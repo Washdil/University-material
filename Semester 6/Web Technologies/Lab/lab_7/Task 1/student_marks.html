@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        let name = prompt("Enter student name:");
+
+        let sub1 = Number(prompt("Enter marks for Applied Physics:"));
+        let sub2 = Number(prompt("Enter marks for Operating System:"));
+        let sub3 = Number(prompt("Enter marks for Database:"));
+        let sub4 = Number(prompt("Enter marks for Web Engineering:"));
+        let sub5 = Number(prompt("Enter marks for IT infrastructure:"));
+
+        let total = sub1 + sub2 + sub3 + sub4 + sub5;
+        let average = total / 5;
+        let percentage = (total / 500) * 100;
+
+        let grade;
+
+        if (percentage >= 90) {
+            grade = "A+";
+        } else if (percentage >= 80) {
+            grade = "A";
+        } else if (percentage >= 70) {
+            grade = "B";
+        } else if (percentage >= 60) {
+            grade = "C";
+        } else if (percentage >= 50) {
+            grade = "D";
+        } else {
+            grade = "F";
+        }
+
+        let result;
+
+        if (percentage >= 50) {
+            result = "Pass";
+        } else {
+            result = "Fail";
+        }
+
+        console.log("----- Student Result -----");
+        console.log("Student Name: " + name);
+        console.log("Total Marks: " + total + " / 500");
+        console.log("Average Marks: " + average);
+        console.log("Percentage: " + percentage + "%");
+        console.log("Grade: " + grade);
+        console.log("Result: " + result);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+p {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333333;
+}
+
+#department-heading {
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    text-align: center;
+    color: white;
+    background-color: rgb(40 80 140);
+    padding: 15px;
+}
+.program {
+    width: 80%;
+    border: 2px solid #555555;
+    padding: 15px;
+    margin: 20px auto;
+    box-sizing: border-box;
+    background-color: rgb(240, 240, 240);
+}
+
+.program h2 {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    color: #28508c;
+}
+
+.program-description {
+    font-family: Arial,sans-serif;
+    font-size: 16px;
+    color: rgb(70,70,70 );
+}

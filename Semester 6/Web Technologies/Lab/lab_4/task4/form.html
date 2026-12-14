@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admission Form</title>
+  <style>
+    body { font-family: Arial; margin: 30px; 
+    }
+    h1 { text-align: center; 
+    }
+    form { max-width: 400px; margin: 0 auto; 
+    }
+    label { display: block; margin-top: 10px; font-weight: bold; 
+    }
+    input, select, textarea { width: 100%; padding: 5px; box-sizing: border-box; margin-top: 3px; 
+    }
+    .buttons { text-align: center; margin-top: 15px;
+     }
+    input[type="submit"], input[type="reset"] { width: auto; padding: 6px 15px; margin: 0 5px;
+     }
+  </style>
+</head>
+<body>
+
+  <h1>Admission Form</h1>
+
+  <form>
+
+    <label>Full Name:
+      <input type="text" name="name" required>
+    </label>
+
+    <label>Email:
+      <input type="email" name="email" required>
+    </label>
+
+    <label>Phone:
+      <input type="text" name="phone">
+    </label>
+
+    <label>Date of Birth:
+      <input type="date" name="dob">
+    </label>
+
+    <label>Gender:
+      <select name="gender">
+        <option value="">Select</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+    </label>
+
+    <label>Previous Degree:
+      <select name="degree">
+        <option value="">Select</option>
+        <option value="highschool">High School</option>
+        <option value="college">College</option>
+        <option value="bachelor">Bachelor</option>
+        <option value="master">Master</option>
+      </select>
+    </label>
+
+    <label>Institute:
+      <input type="text" name="institute">
+    </label>
+
+    <label>GPA:
+      <input type="text" name="gpa">
+    </label>
+
+    <label>Program:
+      <select name="program">
+        <option value="">Select</option>
+        <option value="bs">BS Software Engineering</option>
+        <option value="ms">MS Software Engineering</option>
+      </select>
+    </label>
+
+    <label>Comments:
+      <textarea name="comments" rows="4"></textarea>
+    </label>
+
+    <div class="buttons">
+      <input type="submit" value="Submit">
+      <input type="reset" value="Reset">
+    </div>
+
+  </form>
+
+</body>
+</html>

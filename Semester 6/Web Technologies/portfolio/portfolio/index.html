@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER: Student name + navigation menu -->
+  <header id="main-header">
+    <h1 class="student-name">Wash Dil Khan</h1>
+    <nav>
+      <ul class="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li class="dropdown">
+          <a href="#projects">Projects</a>
+          <ul class="dropdown-menu">
+            <li><a href="#projects">Web Project</a></li>
+            <li><a href="#projects">Database Project</a></li>
+            <li><a href="#projects">Networking Lab</a></li>
+          </ul>
+        </li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS Help</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 2. ABOUT ME -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I am a university student studying Information Technology. I enjoy building web pages, solving programming problems and learning how computer networks and secure systems work.</p>
+      <p>My goal is to become a skilled software developer. I like working in teams, learning new tools and turning ideas into working projects.</p>
+    </section>
+
+    <!-- 3. EDUCATION (table) -->
+    <section id="education">
+      <h2>Education</h2>
+      <table>
+        <caption>My Academic Background</caption>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Institution</th>
+            <th>Year</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Secondary School</td>
+            <td>Govt Boys High School Babbar Shoor Pasni</td>
+            <td>2020</td>
+            <td>A Grade</td>
+          </tr>
+          <tr>
+            <td>Higher Secondary</td>
+            <td>Govt Atta Shad Degree College Turbat</td>
+            <td>2022</td>
+            <td>A Grade</td>
+          </tr>
+          <tr>
+            <td>Bachelor of Information Technology</td>
+            <td>National university of Modern Languages, Islmabad</td>
+            <td>2023 - Present</td>
+            <td>In Progress</td>
+          </tr>
+          <tr>
+            <td>Web Development Course</td>
+            <td>Online Platform</td>
+            <td>2025</td>
+            <td>Coursera</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. SKILLS (list) -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Networking</li>
+        <li>Databases</li>
+        <li>Problem Solving</li>
+      </ul>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <p>Here are some of the projects I have worked on during my studies.</p>
+      <div class="projects-container">
+        <div class="card">
+          <h3>Portfolio Website</h3>
+          <p>A responsive personal website built with HTML and CSS.</p>
+          <a href="https://github.com" target="_blank">View on GitHub</a>
+        </div>
+        <div class="card">
+          <h3>Student Database</h3>
+          <p>A small database system to store and search student records.</p>
+          <a href="https://github.com" target="_blank">View on GitHub</a>
+        </div>
+        <div class="card">
+          <h3>Network Lab</h3>
+          <p>A DNS and DHCP server configuration on Ubuntu Linux.</p>
+          <a href="https://github.com" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. IMAGE GALLERY -->
+    <section id="gallery">
+      <h2>Image Gallery</h2>
+      <div class="gallery-grid">
+        <img src="./images/campus.jpg" alt="Campus building">
+        <img src="./images/computer lab.jpg" alt="Computer lab">
+        <img src="./images/coding session.jpg" alt="Coding session">
+        <img src="./images/team project.jpg" alt="Team project">
+        <img src="images/gallery5.svg" alt="Seminar day">
+        <img src="images/gallery6.svg" alt="Graduation event">
+      </div>
+    </section>
+
+    <!-- 7. CONTACT FORM -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form action="#" method="post">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message"></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer>
+    <p>2026 Student Portfolio. Designed with HTML and CSS.</p>
+    <p><a href="#main-header">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
