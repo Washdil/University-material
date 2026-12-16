@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Assignment 2 - JavaScript DOM, CSS Styling, Selectors and DOM Manipulation
+    </title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="mainHeading">JavaScript DOM Manipulation - Assignment 2</h1>
+      <p id="mainParagraph" class="demo-text">
+        This paragraph and the heading above can be changed using the buttons
+        below.
+      </p>
+    </header>
+
+    <section id="selectorsSection">
+      <h2>1. DOM Selectors</h2>
+      <div id="selectorId">
+        I have an id = "selectorId" (getElementById target)
+      </div>
+      <p class="selectorClass">
+        I have class = "selectorClass" (one of several)
+      </p>
+      <p class="selectorClass">Another element with class = "selectorClass"</p>
+      <span class="selectorClass">A span also sharing the class</span>
+      <button id="btnSelectors">Run Selector Demos (check console)</button>
+      <p id="selectorOutput" class="output-box"></p>
+    </section>
+
+    <section id="contentSection">
+      <h2>2. DOM Content Manipulation</h2>
+      <div id="contentDiv">Original content inside contentDiv.</div>
+      <input type="text" id="valueInput" value="Edit me or read my value" />
+      <br />
+      <button id="btnInnerHTML">Set innerHTML</button>
+      <button id="btnInnerText">Set innerText</button>
+      <button id="btnTextContent">Set textContent</button>
+      <button id="btnReadValue">Read Input Value</button>
+      <p id="contentOutput" class="output-box"></p>
+    </section>
+
+    <section id="traversalSection">
+      <h2>3. DOM Traversal</h2>
+      <ul id="traversalList">
+        <li id="itemFirst">First Item</li>
+        <li id="itemMiddle">Middle Item</li>
+        <li id="itemLast">Last Item</li>
+      </ul>
+      <button id="btnTraversal">Run Traversal Demo</button>
+      <p id="traversalOutput" class="output-box"></p>
+    </section>
+
+    <section id="creationSection">
+      <h2>4. DOM Element Creation and Insertion</h2>
+      <div id="creationContainer" class="container-box">
+        <p id="anchorParagraph">
+          Anchor paragraph for before()/after()/insertBefore().
+        </p>
+      </div>
+      <button id="btnCreateElement">createElement + appendChild</button>
+      <button id="btnCreateTextNode">createTextNode</button>
+      <button id="btnAppend">append()</button>
+      <button id="btnPrepend">prepend()</button>
+      <button id="btnBefore">before()</button>
+      <button id="btnAfter">after()</button>
+      <button id="btnInsertBefore">insertBefore()</button>
+    </section>
+
+    <section id="removalSection">
+      <h2>5. DOM Element Removal and Replacement</h2>
+      <div id="removalContainer" class="container-box">
+        <p id="removeMeOne">I can be removed with remove()</p>
+        <p id="removeMeTwo">I can be removed with removeChild()</p>
+        <p id="replaceMeOne">I can be replaced with replaceWith()</p>
+        <p id="replaceMeTwo">I can be replaced with replaceChild()</p>
+      </div>
+      <button id="btnRemove">remove()</button>
+      <button id="btnRemoveChild">removeChild()</button>
+      <button id="btnReplaceWith">replaceWith()</button>
+      <button id="btnReplaceChild">replaceChild()</button>
+    </section>
+
+    <section id="attributeSection">
+      <h2>6. Attribute Manipulation</h2>
+      <img
+        id="demoImage"
+        src="https://via.placeholder.com/150"
+        alt="Demo image"
+        width="150"
+        height="150"
+        data-info="sample"
+      />
+      <br />
+      <button id="btnGetAttribute">getAttribute()</button>
+      <button id="btnSetAttribute">setAttribute()</button>
+      <button id="btnRemoveAttribute">removeAttribute()</button>
+      <button id="btnHasAttribute">hasAttribute()</button>
+      <p id="attributeOutput" class="output-box"></p>
+    </section>
+
+    <section id="cssSection">
+      <h2>7 &amp; 8. CSS and CSS Class Manipulation</h2>
+      <div id="styleBox" class="style-box">Style me!</div>
+      <div class="button-grid">
+        <button id="btnColor">style.color</button>
+        <button id="btnBg">style.backgroundColor</button>
+        <button id="btnFontSize">style.fontSize</button>
+        <button id="btnFontFamily">style.fontFamily</button>
+        <button id="btnFontWeight">style.fontWeight</button>
+        <button id="btnTextAlign">style.textAlign</button>
+        <button id="btnBorder">style.border</button>
+        <button id="btnBorderRadius">style.borderRadius</button>
+        <button id="btnMargin">style.margin</button>
+        <button id="btnPadding">style.padding</button>
+        <button id="btnWidth">style.width</button>
+        <button id="btnHeight">style.height</button>
+        <button id="btnDisplay">style.display (toggle)</button>
+        <button id="btnPosition">style.position</button>
+        <button id="btnTransform">style.transform</button>
+        <button id="btnBoxShadow">style.boxShadow</button>
+        <button id="btnOpacity">style.opacity</button>
+        <button id="btnVisibility">style.visibility (toggle)</button>
+        <button id="btnCursor">style.cursor</button>
+      </div>
+      <br />
+      <button id="btnClassAdd">classList.add()</button>
+      <button id="btnClassRemove">classList.remove()</button>
+      <button id="btnClassToggle">classList.toggle()</button>
+      <button id="btnClassContains">classList.contains()</button>
+      <button id="btnClassName">className (overwrite)</button>
+      <p id="classOutput" class="output-box"></p>
+    </section>
+
+    <section id="eventSection">
+      <h2>9. DOM Event Handling</h2>
+      <div id="eventBox" class="event-box" tabindex="0">
+        Interact with me: click, double-click, hover, press mouse/keys here.
+      </div>
+      <input
+        type="text"
+        id="eventInput"
+        placeholder="Type here for keydown/keyup/input/focus/blur"
+      />
+      <p id="eventOutput" class="output-box"></p>
+    </section>
+
+    <section id="functionsSection">
+      <h2>10. DOM Manipulation Functions (Interactive Demos)</h2>
+
+      <h3>Change heading/paragraph text</h3>
+      <button id="btnChangeHeading">Change Heading Text</button>
+      <button id="btnChangeParagraph">Change Paragraph Content</button>
+
+      <h3>Background color and font size</h3>
+      <button id="btnBgRandom">Random Background Color</button>
+      <button id="btnFontSizeUp">Increase Body Font Size</button>
+
+      <h3>Show / hide elements</h3>
+      <p id="toggleTarget">You can show or hide me.</p>
+      <button id="btnHideShow">Toggle Show/Hide</button>
+
+      <h3>Add / remove elements</h3>
+      <div id="addRemoveContainer" class="container-box"></div>
+      <button id="btnAddElement">Add New Element</button>
+      <button id="btnRemoveElement">Remove Last Element</button>
+
+      <h3>Change image source, width, height</h3>
+      <img
+        id="dynamicImage"
+        src="https://via.placeholder.com/100"
+        alt="Dynamic"
+        width="100"
+        height="100"
+      />
+      <br />
+      <button id="btnChangeImage">Change Image Source/Size</button>
+
+      <h3>Add / remove CSS classes</h3>
+      <div id="classDemoBox" class="style-box">Class demo box</div>
+      <button id="btnAddHighlight">Add Highlight Class</button>
+      <button id="btnRemoveHighlight">Remove Highlight Class</button>
+
+      <h3>Dynamic list items</h3>
+      <ul id="dynamicList">
+        <li>Default item 1</li>
+      </ul>
+      <input type="text" id="listItemInput" placeholder="New list item text" />
+      <button id="btnAddListItem">Add List Item</button>
+      <button id="btnDeleteListItem">Delete Selected Item</button>
+      <p class="hint">
+        Click a list item to select it (turns yellow), then press Delete
+        Selected Item.
+      </p>
+
+      <h3>Change element attributes</h3>
+      <a id="dynamicLink" href="#" target="_self">Dynamic Link</a>
+      <br />
+      <button id="btnChangeAttr">Change Link Attributes</button>
+
+      <h3>Replace existing elements</h3>
+      <div id="replaceSection2">
+        <p id="replaceTarget">Original element to be replaced.</p>
+      </div>
+      <button id="btnReplaceElement">Replace Element</button>
+
+      <h3>Change element position/styling</h3>
+      <div id="positionBox" class="position-box">Move me</div>
+      <button id="btnMoveBox">Move Box</button>
+    </section>
+
+    <section id="formSection">
+      <h2>11. Form Manipulation</h2>
+      <form id="demoForm">
+        <label for="textField">Text field:</label>
+        <input type="text" id="textField" name="textField" required />
+        <br /><br />
+
+        <label for="dropdown">Favourite language:</label>
+        <select id="dropdown" name="dropdown">
+          <option value="js">JavaScript</option>
+          <option value="py">Python</option>
+          <option value="java">Java</option>
+        </select>
+        <br /><br />
+
+        <label>Checkboxes:</label>
+        <label
+          ><input type="checkbox" name="hobby" value="Reading" /> Reading</label
+        >
+        <label
+          ><input type="checkbox" name="hobby" value="Coding" /> Coding</label
+        >
+        <label
+          ><input type="checkbox" name="hobby" value="Gaming" /> Gaming</label
+        >
+        <br /><br />
+
+        <label>Gender (radio):</label>
+        <label><input type="radio" name="gender" value="Male" /> Male</label>
+        <label
+          ><input type="radio" name="gender" value="Female" /> Female</label
+        >
+        <label><input type="radio" name="gender" value="Other" /> Other</label>
+        <br /><br />
+
+        <button type="submit" id="btnSubmitForm">Submit Form</button>
+      </form>
+      <div id="formOutput" class="output-box"></div>
+    </section>
+
+    <section id="multiSection">
+      <h2>12. Multiple Element Manipulation</h2>
+      <div class="multi-item">Item A</div>
+      <div class="multi-item">Item B</div>
+      <div class="multi-item">Item C</div>
+      <div class="multi-item">Item D</div>
+      <br />
+      <button id="btnStyleAll">Style All (querySelectorAll + loop)</button>
+      <button id="btnUpdateAllText">Update All Content</button>
+      <button id="btnAddClassAll">Add Class To All</button>
+      <button id="btnRemoveClassAll">Remove Class From All</button>
+    </section>
+
+    <footer>
+      <p>
+        Assignment 2 - Web Technologies - DOM, CSS Styling, Selectors and DOM
+        Manipulation
+      </p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,418 @@
+/* ============================================================
+   STUDENT PORTFOLIO - style.css
+   Each rule is commented with the type of CSS selector used.
+   ============================================================ */
+
+/* ---------- 3. UNIVERSAL SELECTOR: reset + box-sizing ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- 1a. ELEMENT SELECTOR ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #2d3436;
+}
+
+/* ---------- 2. GROUPING SELECTOR: same style for h1, h2, h3 ---------- */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1f2a44;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 2. GROUPING SELECTOR: same style for p and li ---------- */
+p, li {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ---------- 1c. ID SELECTOR (sticky header + Flexbox layout) ---------- */
+#main-header {
+  position: sticky;              /* Bonus: sticky navigation bar */
+  top: 0;
+  z-index: 100;
+  display: flex;                 /* Bonus: Flexbox layout */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #1f2a44;
+  padding: 0.8rem 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);   /* Bonus: shadow effect */
+}
+
+/* ---------- 1b. CLASS SELECTOR ---------- */
+.student-name {
+  color: #ffffff;
+  font-size: 1.7rem;
+}
+
+/* ---------- 4b. CHILD SELECTOR: direct children of .menu ---------- */
+.menu > li {
+  position: relative;
+  display: inline-block;
+  list-style: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+/* ---------- 4a. DESCENDANT SELECTOR: every link inside header nav ---------- */
+#main-header nav a {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, transform 0.3s ease;  /* Bonus: smooth transition */
+}
+
+/* ---------- 5. PSEUDO-CLASS SELECTORS on links ---------- */
+#main-header nav a:hover {            /* :hover */
+  background-color: #2e86de;
+  transform: translateY(-2px);
+}
+
+#main-header nav a:active {           /* :active */
+  background-color: #1b5fa8;
+  transform: scale(0.95);
+}
+
+#main-header nav a:focus {            /* :focus */
+  outline: 3px solid #f9ca24;
+}
+
+a:visited {                           /* :visited */
+  color: #6c5ce7;
+}
+
+/* ---------- Bonus: CSS-only dropdown menu ---------- */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background-color: #273659;
+  list-style: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.dropdown:hover .dropdown-menu {      /* descendant selector + :hover */
+  display: block;
+}
+
+.dropdown:focus-within .dropdown-menu {
+  display: block;
+}
+
+/* ---------- 4a. DESCENDANT + 4b. CHILD SELECTORS for layout ---------- */
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+main > section {                      /* child selector */
+  background-color: #ffffff;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  scroll-margin-top: 90px;
+}
+
+/* ---------- 1c. ID SELECTOR ---------- */
+#contact {
+  border-top: 5px solid #2e86de;
+}
+
+section h2 {                          /* descendant selector */
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid #2e86de;
+}
+
+/* ---------- 6. PSEUDO-ELEMENT: ::before ---------- */
+section h2::before {
+  content: "\25B6  ";
+  color: #2e86de;
+  font-size: 0.7em;
+}
+
+/* ---------- 4c. ADJACENT SIBLING SELECTOR: p right after h2 ---------- */
+h2 + p {
+  font-size: 1.1rem;
+  color: #1f2a44;
+  border-left: 4px solid #2e86de;
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 6. PSEUDO-ELEMENT: ::first-letter ---------- */
+h2 + p::first-letter {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2e86de;
+}
+
+/* ---------- 6. PSEUDO-ELEMENT: ::first-line ---------- */
+h2 + p::first-line {
+  font-weight: 600;
+}
+
+/* ---------- 4d. GENERAL SIBLING SELECTOR: all p after h2 ---------- */
+h2 ~ p {
+  text-align: justify;
+}
+
+/* ---------- EDUCATION TABLE ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+caption {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* 2. GROUPING SELECTOR */
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: 1px solid #dfe6e9;
+}
+
+thead th {                            /* descendant selector */
+  background-color: #1f2a44;
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {            /* :nth-child() */
+  background-color: #eef3fb;
+}
+
+tbody tr:first-child td {             /* :first-child */
+  font-weight: bold;
+}
+
+tbody tr:last-child td {              /* :last-child */
+  border-bottom: 3px solid #2e86de;
+}
+
+tbody tr:hover {                      /* :hover */
+  background-color: #d6e6fa;
+}
+
+/* ---------- SKILLS LIST ---------- */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  list-style: none;
+}
+
+.skills-list li {                     /* descendant selector */
+  background-color: #eef3fb;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-list li:first-child {         /* :first-child */
+  background-color: #2e86de;
+  color: #ffffff;
+}
+
+.skills-list li:last-child {          /* :last-child */
+  background-color: #f9ca24;
+}
+
+.skills-list li:nth-child(3) {        /* :nth-child() */
+  background-color: #badc58;
+}
+
+.skills-list li:hover {               /* :hover */
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- PROJECTS (Flexbox cards) ---------- */
+.projects-container {
+  display: flex;                      /* Bonus: Flexbox */
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 250px;
+  background-color: #ffffff;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);   /* Bonus: shadow effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {                         /* :hover - Bonus: hover animation */
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.card h3 {                            /* descendant selector */
+  margin-bottom: 0.5rem;
+}
+
+.card a {                             /* descendant selector */
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ---------- 7. ATTRIBUTE SELECTOR: a[target="_blank"] ---------- */
+a[target="_blank"] {
+  color: #e17055;
+}
+
+/* ---------- 6. PSEUDO-ELEMENT: ::after ---------- */
+a[target="_blank"]::after {
+  content: " \2197";
+}
+
+/* ---------- IMAGE GALLERY (CSS Grid) ---------- */
+.gallery-grid {
+  display: grid;                      /* Bonus: CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* ---------- 7. ATTRIBUTE SELECTOR: img[alt] ---------- */
+img[alt] {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);    /* Bonus: shadow effect */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+img[alt]:hover {                      /* :hover - Bonus: hover animation */
+  transform: scale(1.06);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-grid img:nth-child(3n) {     /* :nth-child() */
+  border: 4px solid #2e86de;
+}
+
+/* ---------- CONTACT FORM ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 600px;
+}
+
+label {
+  font-weight: 600;
+}
+
+/* 2. GROUPING SELECTOR for form controls */
+input[type="text"], input[type="email"], textarea {
+  padding: 0.7rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---------- 7. ATTRIBUTE SELECTOR: input[type="text"] ---------- */
+input[type="text"] {
+  border: 2px solid #b2bec3;
+}
+
+/* ---------- 7. ATTRIBUTE SELECTOR: input[type="email"] ---------- */
+input[type="email"] {
+  border: 2px solid #74b9ff;
+}
+
+/* ---------- 7. ATTRIBUTE SELECTOR: input[required] ---------- */
+input[required] {
+  background-color: #fffdf2;
+}
+
+/* ---------- 5. PSEUDO-CLASS: :focus ---------- */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #2e86de;
+  box-shadow: 0 0 8px rgba(46, 134, 222, 0.6);
+}
+
+/* ---------- BUTTON (class selector + hover/active animation) ---------- */
+.btn {
+  align-self: flex-start;
+  background-color: #2e86de;
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {                          /* :hover - Bonus: hover animation */
+  background-color: #1b5fa8;
+  transform: translateY(-3px) scale(1.05);
+}
+
+.btn:active {                         /* :active */
+  transform: scale(0.97);
+}
+
+/* ---------- 8. FOOTER ---------- */
+footer {                              /* element selector */
+  background-color: #1f2a44;
+  color: #ffffff;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+footer p:first-child::before {        /* :first-child + ::before */
+  content: "\00A9  ";
+}
+
+footer a {                            /* descendant selector */
+  color: #f9ca24;
+}
+
+/* ---------- 6. PSEUDO-ELEMENT: ::selection ---------- */
+::selection {
+  background-color: #f9ca24;
+  color: #1f2a44;
+}
+
+/* ---------- Responsive layout ---------- */
+@media (max-width: 700px) {
+  #main-header {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .menu {
+    justify-content: center;
+  }
+}

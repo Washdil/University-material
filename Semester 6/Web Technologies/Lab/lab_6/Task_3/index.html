@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">EduDashboard</a>
+    </div>
+  </nav>
+
+  <div class="container my-4">
+    
+    <h2 class="mb-3">My Courses</h2>
+    <div class="row">
+      
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="badge bg-primary">Enrolled</span>
+            <h5 class="card-title mt-2">Web Development</h5>
+            <p class="card-text">Learn HTML, CSS, and Bootstrap basics.</p>
+            <button class="btn btn-primary btn-sm">Start</button>
+            <button class="btn btn-outline-secondary btn-sm">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="badge bg-success">Active</span>
+            <h5 class="card-title mt-2">Data Science</h5>
+            <p class="card-text">Intro to Python and data visualization.</p>
+            <button class="btn btn-primary btn-sm">Continue</button>
+            <button class="btn btn-outline-secondary btn-sm">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark">New</span>
+            <h5 class="card-title mt-2">UI/UX Design</h5>
+            <p class="card-text">Design interfaces and user experiences.</p>
+            <button class="btn btn-primary btn-sm">Enroll</button>
+            <button class="btn btn-outline-secondary btn-sm">Details</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card p-3 my-4">
+      <h3 class="mb-3">Student Form</h3>
+      <form>
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" placeholder="Enter your name">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" placeholder="Enter your email">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label">Select Course</label>
+          <select class="form-select">
+            <option>Web Development</option>
+            <option>Data Science</option>
+            <option>UI/UX Design</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-dark">Submit</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; 2026 Online Dashboard</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Shopping Cart</title>
+  </head>
+  <body>
+    <h2>Shopping Cart</h2>
+    <h3>Products</h3>
+    <p>
+      Laptop - Rs. 100000
+      <button onclick="addProduct('Laptop', 100000)">Add to Cart</button>
+    </p>
+    <p>
+      Mouse - Rs. 2000
+      <button onclick="addProduct('Mouse', 2000)">Add to Cart</button>
+    </p>
+    <p>
+      Keyboard - Rs. 5000
+      <button onclick="addProduct('Keyboard', 5000)">Add to Cart</button>
+    </p>
+    <hr />
+    <h3>Your Cart</h3>
+    <div id="cart"></div>
+    <h3 id="subtotal">Subtotal: Rs. 0</h3>
+    <h3 id="total">Total: Rs. 0</h3>
+    <p id="message"></p>
+    <script>
+      let cart = [];
+      function addProduct(name, price) {
+        let found = false;
+        for (let i = 0; i < cart.length; i++) {
+          if (cart[i].name === name) {
+            cart[i].quantity++;
+            found = true;
+          }
+        }
+
+        if (found === false) {
+          cart.push({
+            name: name,
+            price: price,
+            quantity: 1,
+          });
+        }
+        document.getElementById("message").innerHTML = name + " added to cart.";
+        displayCart();
+      }
+
+      function changeQuantity(index, quantity) {
+        if (quantity < 1 || isNaN(quantity)) {
+          document.getElementById("message").innerHTML = "Invalid quantity.";
+          displayCart();
+          return;
+        }
+        cart[index].quantity = quantity;
+        displayCart();
+      }
+
+      function removeProduct(index) {
+        cart.splice(index, 1);
+        document.getElementById("message").innerHTML = "Product removed.";
+        displayCart();
+      }
+      function displayCart() {
+        let cartDiv = document.getElementById("cart");
+        cartDiv.innerHTML = "";
+        let subtotal = 0;
+        if (cart.length === 0) {
+          cartDiv.innerHTML = "Your cart is empty.";
+        }
+        for (let i = 0; i < cart.length; i++) {
+          let itemTotal = cart[i].price * cart[i].quantity;
+          subtotal = subtotal + itemTotal;
+          cartDiv.innerHTML +=
+            "<p>" +
+            cart[i].name +
+            " - Rs. " +
+            cart[i].price +
+            " | Quantity: " +
+            "<input type='number' min='1' value='" +
+            cart[i].quantity +
+            "' onchange='changeQuantity(" +
+            i +
+            ", Number(this.value))'>" +
+            " | Total: Rs. " +
+            itemTotal +
+            " <button onclick='removeProduct(" +
+            i +
+            ")'>Remove</button></p>";
+        }
+
+        document.getElementById("subtotal").innerHTML =
+          "Subtotal: Rs. " + subtotal;
+
+        document.getElementById("total").innerHTML = "Total: Rs. " + subtotal;
+
+        if (cart.length === 0) {
+          document.getElementById("message").innerHTML =
+            "Please add products to your cart.";
+        }
+      }
+    </script>
+  </body>
+</html>

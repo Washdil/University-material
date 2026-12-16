@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Registration</title>
+  </head>
+  <body>
+    <h2>Student Registration Form</h2>
+
+    <form id="registrationForm">
+      <label>Name:</label>
+      <input type="text" id="name" /><br /><br />
+
+      <label>Email:</label>
+      <input type="text" id="email" /><br /><br />
+
+      <label>Phone:</label>
+      <input type="text" id="phone" /><br /><br />
+
+      <label>Password:</label>
+      <input type="password" id="password" /><br /><br />
+
+      <label>Program:</label>
+      <select id="program">
+        <option value="">Select Program</option>
+        <option value="BSIT">BSIT</option>
+        <option value="BSCS">BSCS</option>
+        <option value="BSSE">BSSE</option>
+      </select>
+      <br />
+      <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+      document
+        .getElementById("registrationForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          let name = document.getElementById("name").value.trim();
+          let email = document.getElementById("email").value.trim();
+          let phone = document.getElementById("phone").value.trim();
+          let password = document.getElementById("password").value;
+          let program = document.getElementById("program").value;
+
+          let message = document.getElementById("message");
+
+          if (
+            name === "" ||
+            email === "" ||
+            phone === "" ||
+            password === "" ||
+            program === ""
+          ) {
+            message.innerHTML = "Please fill all required fields.";
+            message.style.color = "red";
+          } else if (!email.includes("@") || !email.includes(".")) {
+            message.innerHTML = "Please enter a valid email.";
+            message.style.color = "red";
+          } else if (phone.length !== 11 || isNaN(phone)) {
+            message.innerHTML = "Phone number must contain 11 digits.";
+            message.style.color = "red";
+          } else if (password.length < 6) {
+            message.innerHTML = "Password must be at least 6 characters.";
+            message.style.color = "red";
+          } else {
+            message.innerHTML = "Registration Successful!";
+            message.style.color = "green";
+
+            document.getElementById("registrationForm").reset();
+          }
+        });
+    </script>
+  </body>
+</html>

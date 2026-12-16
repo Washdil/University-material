@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping Cart</title>
+</head>
+<body>
+    <h1>Online Shopping Cart</h1>
+    <p>Open the page to calculate your shopping bill.</p>
+
+    <script>
+        let products = [];
+        let count = Number(prompt("Enter number of products:"));
+
+        for (let i = 0; i < count; i++) {
+            let name = prompt("Enter product name:");
+            let price = Number(prompt("Enter product price:"));
+            let quantity = Number(prompt("Enter product quantity:"));
+
+            products.push({
+                name: name,
+                price: price,
+                quantity: quantity
+            });
+        }
+
+        let total = 0;
+        let bill = "----- Shopping Bill -----\n";
+
+        for (let i = 0; i < products.length; i++) {
+            let subtotal = products[i].price * products[i].quantity;
+            total += subtotal;
+
+            bill += "\nProduct: " + products[i].name;
+            bill += "\nPrice: Rs. " + products[i].price;
+            bill += "\nQuantity: " + products[i].quantity;
+            bill += "\nSubtotal: Rs. " + subtotal + "\n";
+        }
+
+        let discount = 0;
+
+        if (total >= 10000) {
+            discount = total * 0.20;
+        } else if (total >= 5000) {
+            discount = total * 0.10;
+        }
+
+        let finalAmount = total - discount;
+
+        bill += "\nTotal Before Discount: Rs. " + total;
+        bill += "\nDiscount: Rs. " + discount;
+        bill += "\nFinal Payable Amount: Rs. " + finalAmount;
+
+        if (discount === 0) {
+            bill += "\nDiscount Status: No discount applicable.";
+        } else {
+            bill += "\nDiscount Status: Discount applied.";
+        }
+
+        alert(bill);
+    </script>
+</body>
+</html>
